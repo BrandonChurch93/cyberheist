@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="description" content="CYBER HEIST 2089 - Game in Progress" />
+
+    <!-- Performance & Mobile -->
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+    <title>CYBER HEIST 2089 | In Progress</title>
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;600&family=JetBrains+Mono:wght@200;400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/styles/main.css" />
+    <link rel="stylesheet" href="/styles/game.css" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  </head>
+  <body class="game-body">
+    <!-- Three.js Canvas Container -->
+    <div id="gameContainer" class="game-container">
+      <canvas id="gameCanvas" class="game-canvas"></canvas>
+    </div>
+
+    <!-- Minimal Floating HUD -->
+    <div id="gameHUD" class="game-hud" aria-hidden="true">
+      <!-- Top Left: Fragment Counter -->
+      <div class="hud-top-left">
+        <div class="fragment-counter">
+          <span class="fragment-label">DATA //</span>
+          <span class="fragment-value" id="fragmentCount">0</span>
+        </div>
+      </div>
+
+      <!-- Top Center: Health & Brake -->
+      <div class="hud-top-center">
+        <div class="health-container">
+          <div class="health-bar" id="healthBar">
+            <div class="health-fill" id="healthFill" style="width: 100%"></div>
+            <div class="health-glow"></div>
+          </div>
+        </div>
+        <div class="brake-container">
+          <div class="brake-bar" id="brakeBar">
+            <div class="brake-fill" id="brakeFill" style="width: 100%"></div>
+            <div class="brake-overheat" id="brakeOverheat"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Right: Level & Score -->
+      <div class="hud-top-right">
+        <div class="level-indicator" id="levelIndicator">
+          <span class="level-label">SECTOR</span>
+          <span class="level-value" id="levelValue">01</span>
+        </div>
+        <div class="score-display" id="scoreDisplay">
+          <span class="score-value" id="scoreValue">0</span>
+        </div>
+      </div>
+
+      <!-- Center: Elevated Lane Timer (Initially Hidden) -->
+      <div class="elevated-timer" id="elevatedTimer" style="display: none">
+        <div class="timer-bar">
+          <div class="timer-fill" id="timerFill"></div>
+        </div>
+        <div class="timer-text" id="timerText">0.0s</div>
+      </div>
+
+      <!-- Bottom Center: Main Timer & Combo -->
+      <div class="hud-bottom-center">
+        <div class="combo-display" id="comboDisplay" style="opacity: 0">
+          <span class="combo-label">CHAIN</span>
+          <span class="combo-multiplier">×</span>
+          <span class="combo-value" id="comboValue">0</span>
+        </div>
+        <div class="main-timer" id="mainTimer">
+          <span class="timer-minutes" id="timerMinutes">1</span>
+          <span class="timer-separator">:</span>
+          <span class="timer-seconds" id="timerSeconds">30</span>
+        </div>
+      </div>
+
+      <!-- Mobile Controls (Initially Hidden) -->
+      <div class="mobile-controls" id="mobileControls" style="display: none">
+        <button
+          class="touch-zone touch-left"
+          id="touchLeft"
+          aria-label="Move Left"
+        ></button>
+        <button
+          class="touch-zone touch-right"
+          id="touchRight"
+          aria-label="Move Right"
+        ></button>
+        <button
+          class="touch-zone touch-jump"
+          id="touchJump"
+          aria-label="Jump"
+        ></button>
+        <button
+          class="touch-zone touch-brake"
+          id="touchBrake"
+          aria-label="Brake"
+        ></button>
+      </div>
+    </div>
+
+    <!-- Pause Menu Overlay -->
+    <div class="pause-overlay" id="pauseOverlay" style="display: none">
+      <div class="pause-content">
+        <h2 class="pause-title">PAUSED</h2>
+        <div class="pause-buttons">
+          <button class="pause-button" id="resumeBtn">
+            <span class="button-text">RESUME</span>
+          </button>
+          <button class="pause-button" id="restartBtn">
+            <span class="button-text">RESTART</span>
+          </button>
+          <button class="pause-button" id="settingsBtn">
+            <span class="button-text">SETTINGS</span>
+          </button>
+          <button class="pause-button" id="quitBtn">
+            <span class="button-text">EXIT</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div class="gameover-overlay" id="gameoverOverlay" style="display: none">
+      <div class="gameover-content">
+        <h2 class="gameover-title" id="gameoverTitle">BREACH COMPLETE</h2>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">TIME</span>
+            <span class="stat-value" id="statTime">0:00</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">FRAGMENTS</span>
+            <span class="stat-value" id="statFragments">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">MAX CHAIN</span>
+            <span class="stat-value" id="statCombo">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">SCORE</span>
+            <span class="stat-value" id="statScore">0</span>
+          </div>
+        </div>
+
+        <div class="rank-display" id="rankDisplay">
+          <span class="rank-letter" id="rankLetter">S</span>
+        </div>
+
+        <div class="gameover-buttons">
+          <button class="gameover-button" id="retryBtn">
+            <span class="button-text">RETRY</span>
+          </button>
+          <button class="gameover-button" id="nextBtn">
+            <span class="button-text">NEXT SECTOR</span>
+          </button>
+          <button class="gameover-button" id="menuBtn">
+            <span class="button-text">MAIN MENU</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Performance Monitor (Dev Only) -->
+    <div class="fps-monitor" id="fpsMonitor" style="display: none">
+      <span class="fps-label">FPS:</span>
+      <span class="fps-value" id="fpsValue">60</span>
+    </div>
+
+    <!-- Debug Overlay -->
+    <div
+      class="debug-overlay"
+      id="debugOverlay"
+      style="
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0, 255, 255, 0.1);
+        border: 1px solid cyan;
+        padding: 20px;
+        color: cyan;
+        font-family: monospace;
+        z-index: 10000;
+        pointer-events: none;
+      "
+    >
+      <h3>CYBER HEIST 2089 - Debug Info</h3>
+      <p id="debugStatus">Initializing...</p>
+      <p id="debugRenderer">Renderer: Not initialized</p>
+      <p id="debugScene">Scene: Not initialized</p>
+      <p id="debugCamera">Camera: Not initialized</p>
+      <p id="debugEntities">Entities: 0</p>
+      <p id="debugError" style="color: #ff0044"></p>
+      <br />
+      <p style="color: #00ff88">Press F1 to toggle this overlay</p>
+      <p style="color: #00ff88">Press F12 for browser console</p>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module">
+      // Initialize game when DOM is ready
+      import("/src/main.js").then((module) => {
+        if (module.initGame) {
+          module.initGame();
+        }
+      });
+    </script>
+  </body>
+</html>

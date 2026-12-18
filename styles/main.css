@@ -1,0 +1,427 @@
+/* File: styles/main.css */
+
+/* ============================================
+   CYBER HEIST 2089 - Design System
+   Neo-Cyberpunk Minimalism
+   ============================================ */
+
+/* Custom Properties - Design Tokens */
+:root {
+  /* Core Colors */
+  --neo-black: #000000;
+  --neo-dark: #0a0a0f;
+  --neo-darker: #050507;
+  --neo-white: #ffffff;
+  --neo-gray: #888888;
+  --neo-gray-dark: #444444;
+  --neo-gray-light: #bbbbbb;
+
+  /* Signature Cyberpunk */
+  --neo-cyan: #00ffff;
+  --neo-cyan-dim: #00cccc;
+  --neo-cyan-bright: #66ffff;
+  --neo-magenta: #ff00ff;
+  --neo-magenta-dim: #cc00cc;
+  --neo-pink: #ff0088;
+
+  /* System States */
+  --neo-orange: #ff6600;
+  --neo-yellow: #ffaa00;
+  --neo-green: #00ff88;
+  --neo-red: #ff0044;
+
+  /* Gradients */
+  --gradient-cyan-magenta: linear-gradient(
+    135deg,
+    var(--neo-cyan) 0%,
+    var(--neo-magenta) 100%
+  );
+  --gradient-subtle: linear-gradient(
+    180deg,
+    rgba(0, 255, 255, 0.05) 0%,
+    rgba(255, 0, 255, 0.05) 100%
+  );
+
+  /* Typography */
+  --font-primary: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+
+  /* Font Sizes */
+  --size-huge: clamp(48px, 8vw, 72px);
+  --size-large: clamp(24px, 4vw, 32px);
+  --size-medium: clamp(18px, 2.5vw, 24px);
+  --size-normal: 16px;
+  --size-small: 14px;
+  --size-tiny: 12px;
+
+  /* Font Weights */
+  --weight-thin: 200;
+  --weight-regular: 400;
+  --weight-semi: 600;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Animation */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+
+  /* Effects */
+  --glow-cyan: 0 0 20px rgba(0, 255, 255, 0.5);
+  --glow-magenta: 0 0 20px rgba(255, 0, 255, 0.5);
+  --glow-subtle: 0 0 10px rgba(0, 255, 255, 0.2);
+  --shadow-float: 0 10px 40px rgba(0, 0, 0, 0.5);
+
+  /* Borders */
+  --border-thin: 0.5px;
+  --border-normal: 1px;
+  --border-thick: 2px;
+
+  /* Z-Index Scale */
+  --z-background: -1;
+  --z-default: 1;
+  --z-elevated: 10;
+  --z-overlay: 100;
+  --z-modal: 1000;
+  --z-notification: 2000;
+}
+
+/* ============================================
+     Base Reset & Normalize
+     ============================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  font-weight: var(--weight-regular);
+  color: var(--neo-white);
+  background-color: var(--neo-black);
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ============================================
+     Typography
+     ============================================ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: var(--weight-thin);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: var(--size-huge);
+}
+h2 {
+  font-size: var(--size-large);
+}
+h3 {
+  font-size: var(--size-medium);
+}
+
+p {
+  line-height: 1.6;
+  color: var(--neo-gray-light);
+}
+
+a {
+  color: var(--neo-cyan);
+  text-decoration: none;
+  transition: all var(--duration-normal) var(--ease-smooth);
+  position: relative;
+}
+
+a:hover {
+  color: var(--neo-white);
+  text-shadow: var(--glow-cyan);
+}
+
+/* ============================================
+     Interactive Elements
+     ============================================ */
+
+button {
+  font-family: var(--font-primary);
+  font-weight: var(--weight-regular);
+  font-size: var(--size-normal);
+  color: var(--neo-white);
+  background: transparent;
+  border: var(--border-normal) solid var(--neo-cyan);
+  padding: var(--space-md) var(--space-xl);
+  cursor: pointer;
+  position: relative;
+  transition: all var(--duration-normal) var(--ease-smooth);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  outline: none;
+  overflow: hidden;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-cyan);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:focus-visible {
+  outline: var(--border-normal) solid var(--neo-cyan);
+  outline-offset: 4px;
+}
+
+/* Keyboard key styling */
+kbd {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--size-small);
+  background: var(--neo-dark);
+  border: var(--border-thin) solid var(--neo-gray-dark);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 var(--neo-darker);
+  margin: 0 var(--space-xs);
+}
+
+/* ============================================
+     Utility Classes
+     ============================================ */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-cyan {
+  color: var(--neo-cyan);
+}
+.text-magenta {
+  color: var(--neo-magenta);
+}
+.text-dim {
+  opacity: 0.6;
+}
+
+.glow-cyan {
+  text-shadow: var(--glow-cyan);
+}
+.glow-magenta {
+  text-shadow: var(--glow-magenta);
+}
+
+/* ============================================
+     Animations
+     ============================================ */
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+  }
+  50% {
+    box-shadow: 0 0 10px currentColor, 0 0 20px currentColor,
+      0 0 30px currentColor;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes glitch {
+  0%,
+  100% {
+    text-shadow: 0 0 2px var(--neo-cyan), 0 0 4px var(--neo-cyan);
+  }
+  33% {
+    text-shadow: 2px 0 2px var(--neo-magenta), -2px 0 2px var(--neo-cyan);
+  }
+  66% {
+    text-shadow: -2px 0 2px var(--neo-magenta), 2px 0 2px var(--neo-cyan);
+  }
+}
+
+/* ============================================
+     Loading States
+     ============================================ */
+
+.loading {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--neo-dark) 25%,
+    var(--neo-gray-dark) 50%,
+    var(--neo-dark) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ============================================
+     Scrollbar Styling
+     ============================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--neo-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neo-gray-dark);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neo-gray);
+}
+
+/* ============================================
+     Selection
+     ============================================ */
+
+::selection {
+  background: var(--neo-cyan);
+  color: var(--neo-black);
+}
+
+::-moz-selection {
+  background: var(--neo-cyan);
+  color: var(--neo-black);
+}
+
+/* ============================================
+     Focus Styles
+     ============================================ */
+
+:focus-visible {
+  outline: var(--border-normal) solid var(--neo-cyan);
+  outline-offset: 2px;
+}
+
+/* ============================================
+     Media Queries
+     ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Enhanced hover effects for precise pointing devices */
+  button:hover::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-cyan-magenta);
+    opacity: 0.1;
+    animation: pulse 2s infinite;
+  }
+}
+
+/* ============================================
+     Print Styles
+     ============================================ */
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
